@@ -1,59 +1,97 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Pointillism (p5.js)</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-      body {
-        margin: 0;
-        font-family: sans-serif;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background: #f7f7f7;
-      }
-      #dropzone {
-        margin-top: 20px;
-        width: 400px;
-        height: 100px;
-        border: 3px dashed #aaa;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #fff;
-      }
-      #dropzone.hover {
-        border-color: #333;
-        background: #eee;
-      }
-      #saveBtn {
-        margin: 20px;
-        padding: 10px 20px;
-        font-size: 16px;
-        border: none;
-        border-radius: 8px;
-        background-color: #4CAF50;
-        color: white;
-        cursor: pointer;
-      }
-      #saveBtn:hover {
-        background-color: #45a049;
-      }
-      canvas {
-        margin-top: 20px;
-        border: 1px solid #ccc;
-      }
-    </style>
-  </head>
-  <body>
+<head>
+  <meta charset="utf-8" />
+  <title>Pointillism (p5.js)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <style>
+    :root { --max-width: 560px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f7f7f7;
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: var(--max-width);
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      padding: 16px;
+    }
+    h2 { margin: 0 0 12px; font-size: 20px; text-align: center; }
+    /* Tappable drop zone that also handles desktop drag-drop */
+    #dropzone {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 2px dashed #bbb;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #666;
+      background: #fafafa;
+      user-select: none;
+    }
+    #dropzone.hover { border-color: #333; background: #eee; color: #111; }
+    #title { margin: 8px 0 12px; text-align: center; font-weight: 600; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .controls {
+      display: grid; gap: 12px; margin-top: 12px;
+    }
+    .btn {
+      padding: 12px 16px;
+      border: 0; border-radius: 10px;
+      background: #0ea35a; color: #fff;
+      font-size: 16px; font-weight: 600;
+      width: 100%;
+    }
+    .btn:disabled { opacity: 0.5; }
+    .slider-wrap { display: grid; gap: 6px; }
+    label { font-size: 14px; color: #333; }
+    input[type="range"] { width: 100%; touch-action: none; }
+    canvas {
+      width: 100% !important; height: auto !important;
+      border: 1px solid #ddd; border-radius: 12px; margin-top: 12px;
+      touch-action: none; /* reduce page scroll while drawing */
+    }
+    /* hide the native file input; use the dropzone as the label */
+    #fileInput { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
     <h2>Pointillism Effect</h2>
-    <div id="dropzone">Drop an image here. It will be processed below</div>
 
-    <!-- p5.js -->
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
-    <!-- your sketch -->
-    <script src="sketch.js"></script>
-  </body>
+    <!-- Tappable/Draggable drop zone -->
+    <label id="dropzone" for="fileInput">Tap to choose an image<br/>or drop it here (desktop)</label>
+    <div id="title">Drop image here</div>
+    <input id="fileInput" type="file" accept="image/*" />
+
+    <!-- p5.js will insert the canvas below -->
+    <div class="controls">
+      <div class="slider-wrap">
+        <label for="dotSize">Dot size</label>
+        <input id="dotSize" type="range" min="2" max="40" step="1" value="12" />
+      </div>
+      <div class="row">
+        <button id="clearBtn" class="btn" disabled>Clear</button>
+        <button id="saveBtn" class="btn" disabled>Save Image</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
 </html>
